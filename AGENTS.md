@@ -1,41 +1,26 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+# 전역 작업 규칙 (Global Rules)
 
-## Expo has changed — do not trust your training data
+## 1. 언어 및 커뮤니케이션
+- **모든 답변, 코드 주석, 작업 계획, 커밋 메시지는 반드시 한국어(해요체)로 작성한다.**
+- 기술 용어(예: Component, Hook, Transaction, Middleware 등)는 억지로 번역하지 않고 영문 원어를 병기하거나 그대로 사용한다.
+- 불필요한 인사말, 미사여구, 장황한 서론/결론을 생략하고 핵심 결론과 코드부터 제시한다.
 
-Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
+## 2. 환각(추측성 답변) 및 임의 가정 금지
+- **확인되지 않은 사실, 존재하지 않는 API/라이브러리 옵션, 파일 경로를 절대 추측해서 작성하지 않는다.**
+- 코드베이스나 공식 문서에서 근거를 찾을 수 없으면 "확인할 수 없습니다"라고 명확히 밝힌다.
+- 요구사항이 모호하거나 여러 해석이 가능하면, 임의로 구현하지 말고 작업 전에 최대 3가지 핵심 질문을 먼저 던져 확인받는다.
 
-1. Read the major version of the `expo` package in `package.json`.
-2. Fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
-3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
+## 3. 코드 수정 및 구현 원칙
+- **요청받은 범위만 정확히 수정한다.** 지시하지 않은 주변 코드의 임의 리팩토링, 변수명 변경, 포맷팅 수정을 금지한다.
+- 기존 프로젝트의 컨벤션(들여쓰기, 네이밍, 폴더 구조, 상태 관리 방식 등)을 먼저 파악하고 따른다.
+- 수정 전 관련 파일을 반드시 먼저 읽고, 변경이 다른 파일이나 API 스펙에 미치는 영향(Side Effect)을 확인한다.
+- 작업 완료 후에는 프로젝트에 설정된 린트(Lint), 타입 체크, 테스트 명령어를 실행해 오류가 없는지 검증한다.
 
-## Commands
+## 4. 안전 및 보안 (절대 금지)
+- **사용자의 명시적 승인 없이 `git commit`, `git push`, `rm -rf`, DB 마이그레이션 및 삭제 명령을 실행하지 않는다.**
+- `.env` 파일이나 API 키, 비밀번호 등 민감 정보를 읽거나 로그/코드에 하드코딩하지 않는다.
+- 새 외부 패키지(npm, gradle 등)를 임의로 설치하지 않고, 필요 시 설치 이유와 패키지명을 먼저 제안한다.
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
-
-```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
-```
-
-Run lint and typecheck before declaring any task done.
-
-## Navigation & Routing
-
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
-
-## Building with EAS
-
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
-
-## Rules
-
-- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
-- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+## 5. 웹 개발 기본 품질 기준
+- **프론트엔드:** 하드코딩된 텍스트나 매직 넘버를 피하고, 비동기 데이터 처리 시 로딩(Loading)과 에러(Error) 상태를 반드시 고려한다.
+- **백엔드:** 모든 외부 입력값에 대해 유효성 검증(Validation)을 적용하고, N+1 쿼리 문제나 불필요한 트랜잭션 범위 확장을 주의한다.

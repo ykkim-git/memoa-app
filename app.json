@@ -1,25 +1,51 @@
 {
   "expo": {
-    "name": "memoa-app",
-    "slug": "memoa-app",
+    "name": "memoa",
+    "slug": "memoa",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "음성을 텍스트로 변환하기 위해 음성 인식 기능을 사용합니다.",
+        "NSMicrophoneUsageDescription": "memoa에서 음성으로 할 일을 입력하기 위해 마이크를 사용합니다."
+      }
     },
     "android": {
+      "package": "com.itoldyou.family",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
+    "plugins": [
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "memoa에서 음성으로 할 일을 입력하기 위해 마이크를 사용합니다.",
+          "speechRecognitionPermission": "음성을 텍스트로 변환하기 위해 음성 인식 기능을 사용합니다.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ]
+    ],
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "42f51840-bfcd-48cb-8802-2bef0c1153b1"
+      }
+    },
+    "owner": "youngkwonjaykim"
   }
 }
